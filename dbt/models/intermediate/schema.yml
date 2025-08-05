@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_sensor_event_features
+    description: >
+      Intermediate model that enriches sensor event data with error flags
+      and temperature categories to support downstream aggregations.
+    columns:
+      - name: machine_id
+        description: Unique identifier for each machine.
+        tests:
+          - not_null
+
+      - name: event_time
+        description: Timestamp of the sensor reading.
+        tests:
+          - not_null
+
+      - name: temperature
+        description: Temperature reading from the sensor in degrees.
+        tests:
+          - not_null
+
+      - name: normalized_status
+        description: Cleaned version of raw status values (e.g. 'ok', 'fail', 'warn').
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ok', 'fail', 'warn']
+
+      - name: sanitized_error_code
+        description: Error code that starts with 'E' followed by digits, else null.
+
+      - name: is_error_event
+        description: Boolean flag indicating whether the event was an error.
+        tests:
+          - not_null
+
+      - name: temperature_bucket
+        description: Categorized temperature range ('normal', 'warning', 'critical').
+        tests:
+          - accepted_values:
+              values: ['normal', 'warning', 'critical']

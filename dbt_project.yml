@@ -1,0 +1,11 @@
+name: 'smart_factory_transform'
+version: '1.0'
+config-version: 2
+
+profile: 'smart_factory_transform'
+
+model-paths: ["dbt/models"]
+seed-paths: ["dbt/seeds"]
+macro-paths: ["dbt/macros"]
+snapshot-paths: ["dbt/snapshots"]
+test-paths: ["dbt/tests"]
